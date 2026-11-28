@@ -1,4 +1,5 @@
 - [ ] Replace demonstration data with real account access and name registration.
 - [ ] Restrict administration to the verified designated account.
 - [ ] Use one Google Drive PDF and cover form, including book editing.
-- [ ] Add home-screen installation and verify reader/admin access.
+- [x] Add home-screen installation with browser prompts, guidance, and app icons.
+- [ ] Verify reader/admin access (outside the installation update).

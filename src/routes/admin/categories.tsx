@@ -4,7 +4,14 @@ import { Pencil, Plus, Trash2 } from "lucide-react";
 import { getSupabaseClient } from "../../lib/supabase";
 import type { Category } from "../../lib/library-types";
 
-export const Route = createFileRoute("/admin/categories")({ component: CategoriesPage });
+export const Route = createFileRoute("/admin/categories")({ component: CategoriesPage, head: () => ({ meta: [
+  { title: "Gerenciar categorias — Minha Biblioteca" },
+  { name: "description", content: "Organização das categorias de livros da Minha Biblioteca." },
+  { property: "og:title", content: "Gerenciar categorias — Minha Biblioteca" },
+  { property: "og:description", content: "Organize os livros por categoria." },
+  { property: "og:type", content: "website" },
+  { name: "twitter:card", content: "summary" },
+] }) });
 const emptyForm = { name: "", slug: "", description: "", icon_name: "", parent_id: "", sort_order: "0" };
 
 function slugify(value: string) {

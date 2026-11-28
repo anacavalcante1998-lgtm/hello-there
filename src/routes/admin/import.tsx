@@ -4,7 +4,14 @@ import { FileUp, LoaderCircle, RotateCcw, Trash2, Upload, X } from "lucide-react
 import { getSupabaseClient } from "../../lib/supabase";
 import type { Category } from "../../lib/library-types";
 
-export const Route = createFileRoute("/admin/import")({ component: BulkImportPage });
+export const Route = createFileRoute("/admin/import")({ component: BulkImportPage, head: () => ({ meta: [
+  { title: "Importar livros — Minha Biblioteca" },
+  { name: "description", content: "Importação de livros para a Minha Biblioteca." },
+  { property: "og:title", content: "Importar livros — Minha Biblioteca" },
+  { property: "og:description", content: "Adicione conteúdos à biblioteca digital." },
+  { property: "og:type", content: "website" },
+  { name: "twitter:card", content: "summary" },
+] }) });
 
 type UploadStatus = "queued" | "uploading" | "success" | "error" | "cancelled";
 type UploadItem = {

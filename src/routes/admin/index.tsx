@@ -3,7 +3,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { BookOpen, Tags, CheckCircle2, FilePenLine } from "lucide-react";
 import { getSupabaseClient } from "../../lib/supabase";
 
-export const Route = createFileRoute("/admin/")({ component: AdminOverview });
+export const Route = createFileRoute("/admin/")({ component: AdminOverview, head: () => ({ meta: [
+  { title: "Visão geral — Minha Biblioteca" },
+  { name: "description", content: "Visão geral dos livros e categorias da Minha Biblioteca." },
+  { property: "og:title", content: "Visão geral — Minha Biblioteca" },
+  { property: "og:description", content: "Acompanhe os conteúdos da biblioteca digital." },
+  { property: "og:type", content: "website" },
+  { name: "twitter:card", content: "summary" },
+] }) });
 type Metrics = { books: number; categories: number; published: number; drafts: number };
 
 function AdminOverview() {

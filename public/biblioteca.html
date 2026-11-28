@@ -597,6 +597,10 @@ async function fetchBooks({ q, cats, order = 'recent', from = 0, to = 23, featur
 let deferredInstall = null;
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+window.addEventListener('message', e => {
+  if (e.origin !== location.origin || e.source !== window.parent || e.data?.type !== 'library-install-state') return;
+  $$('.install-btn').forEach(b => b.classList.toggle('hidden', e.data.installed === true));
+});
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; $$('.install-btn').forEach(b => b.classList.remove('hidden')); });
 window.addEventListener('appinstalled', () => { deferredInstall = null; $$('.install-btn').forEach(b => b.classList.add('hidden')); toast('App instalado! Procure o ícone na sua tela inicial.'); });
 async function installApp() {
@@ -977,7 +981,7 @@ function viewLogin() {
       <div class="field"><label for="a-mail">E-mail</label><input id="a-mail" type="email" required autocomplete="email"></div>
       <div class="field"><label for="a-pass">Senha</label><input id="a-pass" type="password" required minlength="6" autocomplete="current-password"></div>
       <button class="btn btn-dark btn-block" id="a-go">Entrar</button></form>
-    <p style="text-align:center;margin:16px 0 0;font-size:13px"><span class="link" id="a-forgot">Esqueci minha senha</span></p><button type="button" class="btn btn-soft btn-block" id="auth-install" style="margin-top:18px">${ic('download',18)} Baixar app</button></div></div></div>`;
+    <p style="text-align:center;margin:16px 0 0;font-size:13px"><span class="link" id="a-forgot">Esqueci minha senha</span></p><button type="button" class="btn btn-soft btn-block install-btn" id="auth-install" style="margin-top:18px">${ic('download',18)} Baixar app</button></div></div></div>`;
   $('#auth-install').onclick = installApp;
   const setMode = m => { mode = m; $('#a-name').required = m === 'up'; $('#a-name').maxLength = 100; $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); $$('.up-only').forEach(e => e.classList.toggle('hidden', m !== 'up')); $('#a-go').textContent = m === 'in' ? 'Entrar' : 'Criar conta'; $('#a-pass').autocomplete = m === 'in' ? 'current-password' : 'new-password'; };
   $$('.tabs button').forEach(b => b.onclick = () => setMode(b.dataset.m));

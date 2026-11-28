@@ -5,7 +5,14 @@ import { BookForm } from "../../components/admin/book-form";
 import { getSupabaseClient } from "../../lib/supabase";
 import type { Book, Category } from "../../lib/library-types";
 
-export const Route = createFileRoute("/admin/books")({ component: BooksPage });
+export const Route = createFileRoute("/admin/books")({ component: BooksPage, head: () => ({ meta: [
+  { title: "Gerenciar livros — Minha Biblioteca" },
+  { name: "description", content: "Cadastro e edição de livros da Minha Biblioteca." },
+  { property: "og:title", content: "Gerenciar livros — Minha Biblioteca" },
+  { property: "og:description", content: "Organize o acervo da biblioteca digital." },
+  { property: "og:type", content: "website" },
+  { name: "twitter:card", content: "summary" },
+] }) });
 type BookRow = Book & { categoryNames: string[] };
 
 function BooksPage() {

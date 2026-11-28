@@ -5,7 +5,14 @@ import { getLibraryIdentity, signInWithPassword } from "../lib/auth";
 
 export const Route = createFileRoute("/login")({
   component: LoginPage,
-  head: () => ({ meta: [{ title: "Entrar — Entre Páginas" }] }),
+  head: () => ({ meta: [
+    { title: "Entrar — Minha Biblioteca" },
+    { name: "description", content: "Entre na sua conta para acessar a Minha Biblioteca." },
+    { property: "og:title", content: "Entrar — Minha Biblioteca" },
+    { property: "og:description", content: "Acesse sua conta da biblioteca digital." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
 });
 
 function LoginPage() {
